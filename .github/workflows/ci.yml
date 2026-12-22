@@ -22,7 +22,8 @@ jobs:
       - run: powershell -ExecutionPolicy Bypass -File build.ps1 -Tests
       - run: build\tests.exe
       - name: With real windows
-        run: build\tests.exe --live
+        run: |
+          foreach ($n in 1..4) { build\tests.exe --live; if ($LASTEXITCODE) { exit 1 } }
       - name: The window opens and stays open
         shell: pwsh
         run: |

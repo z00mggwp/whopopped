@@ -28,6 +28,8 @@ namespace WhoPopped
         private Owner _frontOwner;
         private Event _open;
         private int _openPid;
+        private DateTime _console; // when the last console program was told, and which
+        private int _consolePid;
 
         public Watch()
         {
@@ -104,7 +106,8 @@ namespace WhoPopped
                 Tell(Changed, _open);
                 return;
             }
-            if (shown.Before.Length == 0) return;
+            if (shown.Before.Length == 0 || Judge.Echo(now, shown.Owner, _console, _consolePid)) return;
+            Remember(now, shown.Pid, shown.Owner);
             Tell(Popped, new Event { When = shown.When, Kind = Kind.Flashed, Owner = shown.Owner, Title = shown.Title, Before = shown.Before, Lasted = now - shown.When });
         }
 
@@ -127,10 +130,18 @@ namespace WhoPopped
             var before = _frontOwner.Name;
             _front = window;
             _frontOwner = owner;
-            if (kind != Kind.Took || owner.Pid == _self) return;
+            if (kind != Kind.Took || owner.Pid == _self || Judge.Echo(now, culprit, _console, _consolePid)) return;
+            Remember(now, owner.Pid, culprit);
             _open = new Event { When = now, Kind = kind, Owner = culprit, Title = Native.Title(window), Before = before };
             _openPid = owner.Pid;
             Tell(Popped, _open);
+        }
+
+        private void Remember(DateTime now, int host, Owner culprit)
+        {
+            if (culprit.Pid == host) return; // its own window, no terminal around it
+            _console = now;
+            _consolePid = culprit.Pid;
         }
 
         private static void Tell(Action<Event> who, Event e) { if (who != null) who(e); }

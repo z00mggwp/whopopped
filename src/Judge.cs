@@ -66,6 +66,15 @@ namespace WhoPopped
             return new[] { "WindowsTerminal.exe", "OpenConsole.exe", "conhost.exe" }.Contains(name, StringComparer.OrdinalIgnoreCase);
         }
 
+        /// <summary>
+        /// One black window can be two windows for Windows: that of the terminal and that of conhost.
+        /// The second comes when the console program has often ended already, and must not be listed again.
+        /// </summary>
+        public static bool Echo(DateTime now, Owner culprit, DateTime told, int toldPid)
+        {
+            return now - told <= TimeSpan.FromSeconds(3) && (culprit.Pid == toldPid || Terminal(culprit.Name));
+        }
+
         /// <summary>Where the program came from, in one short name: the first parent that says something.</summary>
         public static string Source(Owner owner)
         {

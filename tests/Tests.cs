@@ -58,6 +58,14 @@ public static class Tests
         Same(true, Tasks.Fits("cmd", @"/c C:\Tools\backup.bat", task), "task without a folder");
         Same(false, Tasks.Fits("cmd.exe", "/c other.bat", task), "task with other arguments");
         Same(false, Tasks.Fits(@"C:\other\cmd.exe", "", task), "another program with the same name");
+        var cmd = new Owner { Pid = 7, Name = "cmd.exe" };
+        var host = new Owner { Pid = 8, Name = "conhost.exe" };
+        var t = new DateTime(2026, 1, 1, 12, 0, 0);
+        Same(true, Judge.Echo(t.AddSeconds(1), host, t, 7), "the second window of the same console");
+        Same(true, Judge.Echo(t.AddSeconds(1), cmd, t, 7), "the same console program again");
+        Same(false, Judge.Echo(t.AddSeconds(9), host, t, 7), "a console long after that");
+        Same(false, Judge.Echo(t.AddSeconds(1), new Owner { Pid = 9, Name = "game.exe" }, t, 7), "another program right after a console");
+        Same(false, Judge.Echo(t, host, default(DateTime), 0), "no console before");
         foreach (var turkish in new[] { true, false })
         {
             Words.Turkish = turkish;
