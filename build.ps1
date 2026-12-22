@@ -6,10 +6,11 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $core = (Get-ChildItem "$PSScriptRoot\src\*.cs").FullName
 
 function Invoke-Compiler([string[]]$Options) {
-    & "$env:windir\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /utf8output /codepage:65001 /optimize+ /warnaserror+ /platform:anycpu `
-        /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.CSharp.dll $Options $core
+    $net = "$env:windir\Microsoft.NET\Framework64\v4.0.30319"
+    & "$net\csc.exe" /nologo /utf8output /codepage:65001 /optimize+ /warnaserror+ /platform:anycpu `
+        "/lib:$net\WPF" /r:PresentationCore.dll /r:PresentationFramework.dll /r:WindowsBase.dll /r:System.Xaml.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:Microsoft.CSharp.dll $Options $core
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
 }
 
-Invoke-Compiler '/target:winexe', "/win32manifest:$PSScriptRoot\src\app.manifest", "/out:$out\whopopped.exe"
+Invoke-Compiler '/target:winexe', '/main:WhoPopped.Program', "/win32manifest:$PSScriptRoot\src\app.manifest", "/win32icon:$PSScriptRoot\src\icon.ico", "/resource:$PSScriptRoot\src\style.xaml,style.xaml", "/resource:$PSScriptRoot\src\icon.ico,icon.ico", "/out:$out\whopopped.exe"
 if ($Tests) { Invoke-Compiler '/target:exe', '/main:Tests', "/out:$out\tests.exe", "$PSScriptRoot\tests\Tests.cs" }

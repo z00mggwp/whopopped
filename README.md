@@ -2,13 +2,13 @@
 
 You are typing or playing, and suddenly another window is in front. Or a black window flashes for a moment and is gone before you can read it. `whopopped` writes down which program it was and who started it.
 
-![The list of whopopped](docs/window.png)
+![whopopped shows a line of time and that a planned task named Backup flashed three times](docs/window.png)
 
 (The programs in the picture are made up.)
 
 ## Use
 
-Download `whopopped.exe` from [Releases](https://github.com/z00mggwp/whopopped/releases) and start it. It sits next to the clock and watches. After a window has bothered you, click the icon and look at the top of the list. It needs Windows 10 or 11, no installation and no administrator.
+Download `whopopped.exe` from [Releases](https://github.com/z00mggwp/whopopped/releases) and start it. It sits next to the clock and watches. After a window has bothered you, click the icon: the newest is on top, and a click on it shows where it comes from. It needs Windows 10 or 11, no installation and no administrator.
 
 For every window you see the program, its full command, what started it, and where you were. If a planned task is behind it, you also get the name of the task. That is the most common reason for a black window that flashes.
 

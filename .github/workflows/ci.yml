@@ -23,6 +23,13 @@ jobs:
       - run: build\tests.exe
       - name: With real windows
         run: build\tests.exe --live
+      - name: The window opens and stays open
+        shell: pwsh
+        run: |
+          $p = Start-Process build\whopopped.exe -PassThru
+          Start-Sleep 6
+          if ($p.HasExited) { "it ended with $($p.ExitCode)"; exit 1 }
+          Stop-Process -Id $p.Id
       - uses: actions/upload-artifact@v4
         with:
           name: whopopped-${{ matrix.os }}

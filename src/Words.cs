@@ -16,6 +16,15 @@ namespace WhoPopped
             return e.Kind == Kind.Flashed ? T("flashed", "yanıp söndü") : T("jumped in front", "öne atladı");
         }
 
+        /// <summary>"jumped in front of game.exe and stayed 6.2 s"</summary>
+        public static string Sentence(Event e)
+        {
+            var before = e.Before.Length == 0 ? T("your window", "pencerenin") : e.Before;
+            if (e.Kind == Kind.Flashed) return string.Format(T("flashed for {1} while you were in {0}", "{0} içindeyken {1} yanıp söndü"), before, Lasted(e));
+            if (e.Lasted == null) return string.Format(T("jumped in front of {0} and is still there", "{0} önüne atladı, hâlâ orada"), before);
+            return string.Format(T("jumped in front of {0} and stayed {1}", "{0} önüne atladı ve {1} kaldı"), before, Lasted(e));
+        }
+
         public static string Lasted(Event e)
         {
             if (e.Lasted == null) return T("still there", "hâlâ orada");
