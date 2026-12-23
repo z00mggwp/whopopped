@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # whopopped
 
 You are typing or playing, and suddenly another window is in front. Or a black window flashes for a moment and is gone before you can read it. `whopopped` writes down which program it was and who started it.
