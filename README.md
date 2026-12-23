@@ -6,6 +6,13 @@ You are typing or playing, and suddenly another window is in front. Or a black w
 
 (The programs in the picture are made up.)
 
+With [Scoop](https://scoop.sh):
+
+```
+scoop bucket add z00 https://github.com/z00mggwp/scoop-bucket
+scoop install z00/whopopped
+```
+
 ## Use
 
 Download `whopopped.exe` from [Releases](https://github.com/z00mggwp/whopopped/releases) and start it. It sits next to the clock and watches. After a window has bothered you, click the icon: the newest is on top, and a click on it shows where it comes from. It needs Windows 10 or 11, no installation and no administrator.
